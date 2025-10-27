@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Receptionist Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/admin.css" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <a class="nav-brand bg-white p-1" asp-controller="Home" asp-action="Index">
+            <img src="~/img/core-img/logo.png" alt="Logo" style="max-height:50px;">
+        </a>
+        <a class="navbar-brand" href="@Url.Action("Dashboard", "Receptionist")" style="margin-left:10px">Receptionist Panel</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#receptionistNavbar" aria-controls="receptionistNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="receptionistNavbar">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard", "Receptionist")">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="@Url.Action("CheckIn", "Receptionist")">Check-In</a></li>
+                <li class="nav-item"><a class="nav-link" href="@Url.Action("CheckOut", "Receptionist")">Check-Out</a></li>
+                <li class="nav-item"><a class="nav-link" href="@Url.Action("ManageBookings", "Receptionist")">Manage Bookings</a></li>
+                <li class="nav-item"><a class="nav-link" href="@Url.Action("RoomStatus", "Receptionist")">Room Status</a></li>
+                <li class="nav-item"><a class="nav-link" href="@Url.Action("DailyReport", "Receptionist")">Daily Report</a></li>
+            </ul>
+            <div class="col-6 d-flex justify-content-end align-items-center">
+                <span class="navbar-text text-light">
+                    Welcome, @User.Identity!.Name |
+                    <a href="@Url.Action("Logout", "Account")" class="text-light">Logout</a>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1">
+        <div class="container-fluid mt-3">
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            @if (TempData["Info"] != null)
+            {
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    @TempData["Info"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            
+            @RenderBody()
+        </div>
+    </main>
+
+    <!-- Sticky Footer -->
+    <footer class="bg-success text-light text-center py-3 mt-auto">
+        <div class="container">
+            <small>&copy; @DateTime.Now.Year - Hotel Booking Receptionist Panel | Developed by Group</small>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

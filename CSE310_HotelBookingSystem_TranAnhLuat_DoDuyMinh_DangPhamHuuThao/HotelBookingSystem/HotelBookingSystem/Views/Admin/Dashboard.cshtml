@@ -1,0 +1,16 @@
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2>Dashboard</h2>
+<p>Welcome to the Admin Dashboard!</p>
+
+<ul>
+    <li>Total rooms: <b>@ViewBag.TotalRooms</b></li>
+    <li>Available: <b>@ViewBag.AvailableRooms</b></li>
+    <li>Maintenance: <b>@ViewBag.MaintenanceRooms</b></li>
+    <li>Revenue today: <b>@ViewBag.RevenueToday</b></li>
+</ul>
+
+<a href="@Url.Action("Index", "Booking")" class="btn btn-primary">Manage bookings</a>

@@ -1,0 +1,11 @@
+{
+    "dotnet.defaultSolution": "HotelBookingSystem/HotelBookingSystem.sln",
+    "files.exclude": {
+        "**/bin": true,
+        "**/obj": true
+    },
+    "omnisharp.enableRoslynAnalyzers": true,
+    "omnisharp.enableEditorConfigSupport": true,
+    "csharp.semanticHighlighting.enabled": true,
+    "terminal.integrated.cwd": "${workspaceFolder}/HotelBookingSystem"
+}
